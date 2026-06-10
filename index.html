@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MathUNO — Belajar Matematika Seru!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="mode-toggle" style="display:flex;gap:8px;">
+  <button onclick="toggleBGM()" id="bgm-btn" title="Musik Latar" style="background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);border-radius:50%;width:42px;height:42px;color:#fff;cursor:pointer;font-size:1.15rem;transition:all .2s;">🎵</button>
+  <button onclick="toggleMode()" id="mode-btn" title="Toggle mode">🌙</button>
+</div>
+
+<!-- ===================== MENU ===================== -->
+<div id="screen-menu" class="screen active">
+  <!-- SVG Logo MathUNO — gaya UNO profesional -->
+  <div style="animation:logoFloat 3.2s ease-in-out infinite;margin-bottom:4px;">
+  <svg viewBox="0 0 520 370" xmlns="http://www.w3.org/2000/svg" style="width:min(460px,92vw);height:auto;filter:drop-shadow(0 12px 40px rgba(0,0,0,0.9));">
+    <defs>
+      <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#FFFDE0"/>
+        <stop offset="18%"  stop-color="#FFF176"/>
+        <stop offset="45%"  stop-color="#FFD600"/>
+        <stop offset="78%"  stop-color="#FFA000"/>
+        <stop offset="100%" stop-color="#E65100"/>
+      </linearGradient>
+      <linearGradient id="goldShine" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="rgba(255,255,255,0.55)"/>
+        <stop offset="40%"  stop-color="rgba(255,255,255,0)"/>
+      </linearGradient>
+      <linearGradient id="ovalRed" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%"   stop-color="#FF6F00"/>
+        <stop offset="30%"  stop-color="#E53935"/>
+        <stop offset="70%"  stop-color="#B71C1C"/>
+        <stop offset="100%" stop-color="#7B1010"/>
+      </linearGradient>
+      <radialGradient id="ovalGloss" cx="38%" cy="28%" r="58%">
+        <stop offset="0%"   stop-color="rgba(255,160,100,0.55)"/>
+        <stop offset="55%"  stop-color="rgba(200,30,30,0.18)"/>
+        <stop offset="100%" stop-color="rgba(80,0,0,0)"/>
+      </radialGradient>
+      <linearGradient id="blueGlow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#82CFFF"/>
+        <stop offset="50%"  stop-color="#1976D2"/>
+        <stop offset="100%" stop-color="#0D47A1"/>
+      </linearGradient>
+      <linearGradient id="unoExt" x1="0" y1="0" x2="0.2" y2="1">
+        <stop offset="0%"   stop-color="#220000"/>
+        <stop offset="100%" stop-color="#000"/>
+      </linearGradient>
+      <clipPath id="ovalClip">
+        <ellipse cx="268" cy="255" rx="200" ry="78" transform="rotate(-6,268,255)"/>
+      </clipPath>
+    </defs>
+
+    <!-- ======= FLOOR SHADOW ======= -->
+    <ellipse cx="268" cy="352" rx="185" ry="16" fill="rgba(0,0,0,0.45)"/>
+
+    <!-- ======= PELANGI — lapisan luar oval ======= -->
+    <g transform="rotate(-6,268,255)">
+      <ellipse cx="270" cy="268" rx="206" ry="84" fill="white"/>
+      <ellipse cx="269" cy="267" rx="200" ry="79" fill="#29B6F6"/>
+      <ellipse cx="268" cy="266" rx="193" ry="74" fill="#66BB6A"/>
+      <ellipse cx="267" cy="265" rx="185" ry="69" fill="#CDDC39"/>
+      <ellipse cx="266" cy="264" rx="177" ry="64" fill="#FFCA28"/>
+      <ellipse cx="265" cy="263" rx="168" ry="59" fill="#FF7043"/>
+      <ellipse cx="264" cy="262" rx="158" ry="54" fill="#E53935"/>
+    </g>
+
+    <!-- ======= OVAL BORDER HITAM ======= -->
+    <ellipse cx="268" cy="255" rx="200" ry="78" fill="#111" transform="rotate(-6,268,255)"/>
+
+    <!-- ======= OVAL MERAH ISI ======= -->
+    <ellipse cx="266" cy="253" rx="192" ry="71" fill="url(#ovalRed)" transform="rotate(-6,266,253)"/>
+
+    <!-- ======= OVAL GLOSS ======= -->
+    <ellipse cx="266" cy="253" rx="192" ry="71" fill="url(#ovalGloss)" transform="rotate(-6,266,253)"/>
+
+    <!-- ======= SPEKULER OVAL atas ======= -->
+    <ellipse cx="240" cy="222" rx="110" ry="22" fill="rgba(255,180,120,0.28)" transform="rotate(-6,240,222)"/>
+    <ellipse cx="240" cy="219" rx="70"  ry="10" fill="rgba(255,220,180,0.22)" transform="rotate(-6,240,219)"/>
+
+    <!-- ======= SHADOW UNO dalam oval ======= -->
+    <text x="275" y="290" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="138" font-weight="900" letter-spacing="-4" fill="rgba(0,0,0,0.55)" transform="skewX(-4) translate(12,14)">UNO</text>
+
+    <!-- ======= EKSTRUSI 3D UNO ======= -->
+    <text x="268" y="290" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="138" font-weight="900" letter-spacing="-4" fill="#2a0000" transform="skewX(-4) translate(7,9)">UNO</text>
+    <text x="268" y="290" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="138" font-weight="900" letter-spacing="-4" fill="#3d0000" transform="skewX(-4) translate(4,5)">UNO</text>
+
+    <!-- ======= UNO — outline hitam ======= -->
+    <text x="268" y="290" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="138" font-weight="900" letter-spacing="-4" fill="none" stroke="#000" stroke-width="28" stroke-linejoin="round" paint-order="stroke" transform="skewX(-4)">UNO</text>
+
+    <!-- ======= UNO — outline putih ======= -->
+    <text x="268" y="290" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="138" font-weight="900" letter-spacing="-4" fill="none" stroke="white" stroke-width="16" stroke-linejoin="round" paint-order="stroke" transform="skewX(-4)">UNO</text>
+
+    <!-- ======= UNO — fill emas ======= -->
+    <text x="268" y="290" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="138" font-weight="900" letter-spacing="-4" fill="url(#tg)" transform="skewX(-4)">UNO</text>
+
+    <!-- ======= UNO — shine atas ======= -->
+    <text x="268" y="290" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="138" font-weight="900" letter-spacing="-4" fill="url(#goldShine)" transform="skewX(-4)">UNO</text>
+
+    <!-- ======= SHADOW MATH ======= -->
+    <text x="263" y="152" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="rgba(0,0,0,0.6)" transform="translate(10,12)">MATH</text>
+
+    <!-- ======= GLOW BIRU LUAR MATH ======= -->
+    <text x="263" y="152" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="none" stroke="#1565C0" stroke-width="38" stroke-linejoin="round" paint-order="stroke">MATH</text>
+    <text x="263" y="152" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="none" stroke="url(#blueGlow)" stroke-width="28" stroke-linejoin="round" paint-order="stroke">MATH</text>
+
+    <!-- ======= EKSTRUSI 3D MATH ======= -->
+    <text x="263" y="152" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="#3E1A00" transform="translate(5,6)">MATH</text>
+    <text x="263" y="152" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="#6B2E00" transform="translate(3,4)">MATH</text>
+
+    <!-- ======= MATH — outline hitam ======= -->
+    <text x="263" y="152" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round" paint-order="stroke">MATH</text>
+
+    <!-- ======= MATH — outline putih ======= -->
+    <text x="263" y="152" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="none" stroke="white" stroke-width="12" stroke-linejoin="round" paint-order="stroke">MATH</text>
+
+    <!-- ======= MATH — fill emas ======= -->
+    <text x="263" y="152" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="url(#tg)">MATH</text>
+
+    <!-- ======= MATH — shine glossy atas ======= -->
+    <text x="263" y="152" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="url(#goldShine)">MATH</text>
+  </svg>
+  </div>
+  <div class="tagline">"Play, think, and solve mathematical challenges in a fun and interactive way."</div>
+
+  <!-- ===== INFO KELOMPOK ===== -->
+  <div class="group-card">
+    <button type="button" class="group-card-header" onclick="toggleGroupInfo()">
+      <span class="group-badge">✦ KELOMPOK 7 ✦</span>
+      <span class="group-toggle-icon" id="group-toggle-icon">▲</span>
+    </button>
+    <div class="group-card-body" id="group-card-body">
+      <div class="group-section-label">🎓 Dosen Pengampu</div>
+      <div class="group-lecturers">
+        <div class="group-lecturer"><span class="lecturer-num">1</span><div class="lecturer-name">Dr. Frenza Fairuz Firmansyah, S.Pd., M.Pd.</div></div>
+        <div class="group-lecturer"><span class="lecturer-num">2</span><div class="lecturer-name">Ervin Oktavianingtyas, S.Pd., M.Pd.</div></div>
+      </div>
+      <div class="group-divider"></div>
+      <div class="group-section-label">👨‍🎓 Anggota Kelompok</div>
+      <div class="group-members">
+        <div class="group-member"><span class="member-num">1</span><div><div class="member-name">Fika Aulia Az Zahra</div><div class="member-nim">250210101038</div></div></div>
+        <div class="group-member"><span class="member-num">2</span><div><div class="member-name">Fauz Abdul Haqqi</div><div class="member-nim">250210101042</div></div></div>
+        <div class="group-member"><span class="member-num">3</span><div><div class="member-name">Nafira Maitasya Putri</div><div class="member-nim">250210101045</div></div></div>
+        <div class="group-member"><span class="member-num">4</span><div><div class="member-name">Anggi Ira Kurnia</div><div class="member-nim">250210101068</div></div></div>
+        <div class="group-member"><span class="member-num">5</span><div><div class="member-name">Ananda Fitriyah</div><div class="member-nim">250210101074</div></div></div>
+        <div class="group-member"><span class="member-num">6</span><div><div class="member-name">Mayang Sari</div><div class="member-nim">250210101084</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px;width:100%;max-width:280px;">
+    <button class="btn btn-primary" onclick="playClick();showScreen('screen-setup')">🎮 Mulai Bermain</button>
+    <button class="btn btn-secondary" onclick="showRules()">📖 Cara Bermain</button>
+  </div>
+  <div class="menu-cards-row">
+    <!-- Kartu Merah - angka 8 seperti di gambar -->
+    <div class="card" style="pointer-events:none;position:relative;overflow:hidden;border:3px solid rgba(255,255,255,0.9);">
+      <svg viewBox="0 0 90 136" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+        <defs>
+          <linearGradient id="mc-red-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF3B30"/>
+            <stop offset="100%" stop-color="#C0392B"/>
+          </linearGradient>
+        </defs>
+        <rect width="90" height="136" rx="11" fill="url(#mc-red-bg)"/>
+        <!-- Oval putih miring -->
+        <ellipse cx="45" cy="70" rx="42" ry="58" fill="white" transform="rotate(-30,45,70)" opacity="0.95"/>
+        <!-- Angka pojok kiri atas -->
+        <text x="10" y="24" font-family="'Fredoka One',Arial Black,sans-serif" font-size="18" font-weight="900" fill="white">8</text>
+        <!-- Angka tengah berwarna merah -->
+        <text x="45" y="88" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="62" font-weight="900" fill="#C0392B">8</text>
+        <!-- Angka pojok kanan bawah terbalik -->
+        <text x="80" y="122" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="18" font-weight="900" fill="white" transform="rotate(180,80,116)">8</text>
+        <rect width="90" height="136" rx="11" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- Kartu Biru - angka 7 seperti di gambar -->
+    <div class="card" style="pointer-events:none;position:relative;overflow:hidden;border:3px solid rgba(255,255,255,0.9);">
+      <svg viewBox="0 0 90 136" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+        <defs>
+          <linearGradient id="mc-blue-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563EB"/>
+            <stop offset="100%" stop-color="#1E3A8A"/>
+          </linearGradient>
+        </defs>
+        <rect width="90" height="136" rx="11" fill="url(#mc-blue-bg)"/>
+        <ellipse cx="45" cy="70" rx="42" ry="58" fill="white" transform="rotate(-30,45,70)" opacity="0.95"/>
+        <text x="10" y="24" font-family="'Fredoka One',Arial Black,sans-serif" font-size="18" font-weight="900" fill="white">7</text>
+        <text x="45" y="88" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="62" font-weight="900" fill="#1E40AF">7</text>
+        <text x="80" y="122" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="18" font-weight="900" fill="white" transform="rotate(180,80,116)">7</text>
+        <rect width="90" height="136" rx="11" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- Kartu Kuning - angka 4 seperti di gambar -->
+    <div class="card" style="pointer-events:none;position:relative;overflow:hidden;border:3px solid rgba(255,255,255,0.9);">
+      <svg viewBox="0 0 90 136" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+        <defs>
+          <linearGradient id="mc-yellow-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FBBF24"/>
+            <stop offset="100%" stop-color="#D97706"/>
+          </linearGradient>
+        </defs>
+        <rect width="90" height="136" rx="11" fill="url(#mc-yellow-bg)"/>
+        <ellipse cx="45" cy="70" rx="42" ry="58" fill="white" transform="rotate(-30,45,70)" opacity="0.95"/>
+        <text x="10" y="24" font-family="'Fredoka One',Arial Black,sans-serif" font-size="18" font-weight="900" fill="white">4</text>
+        <text x="45" y="88" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="62" font-weight="900" fill="#B45309">4</text>
+        <text x="80" y="122" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="18" font-weight="900" fill="white" transform="rotate(180,80,116)">4</text>
+        <rect width="90" height="136" rx="11" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- Kartu Hijau - +2 seperti di gambar -->
+    <div class="card" style="pointer-events:none;position:relative;overflow:hidden;border:3px solid rgba(255,255,255,0.9);">
+      <svg viewBox="0 0 90 136" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+        <defs>
+          <linearGradient id="mc-green-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22C55E"/>
+            <stop offset="100%" stop-color="#15803D"/>
+          </linearGradient>
+        </defs>
+        <rect width="90" height="136" rx="11" fill="url(#mc-green-bg)"/>
+        <ellipse cx="45" cy="70" rx="42" ry="58" fill="white" transform="rotate(-30,45,70)" opacity="0.95"/>
+        <text x="8" y="24" font-family="'Fredoka One',Arial Black,sans-serif" font-size="14" font-weight="900" fill="white">+2</text>
+        <text x="45" y="88" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="46" font-weight="900" fill="#166534">+2</text>
+        <text x="82" y="122" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="14" font-weight="900" fill="white" transform="rotate(180,82,116)">+2</text>
+        <rect width="90" height="136" rx="11" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- Kartu Wild - 4 warna seperti di gambar -->
+    <div class="card card-black card-wild" style="pointer-events:none;background:#111;position:relative;"><div class="wild-corner-circle tl"><svg class="wild-pie" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="9" height="9" fill="#EF4444"/><rect x="9" y="0" width="9" height="9" fill="#2563EB"/><rect x="0" y="9" width="9" height="9" fill="#EAB308"/><rect x="9" y="9" width="9" height="9" fill="#16A34A"/></svg></div><div class="wild-corner-circle br"><svg class="wild-pie" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="9" height="9" fill="#EF4444"/><rect x="9" y="0" width="9" height="9" fill="#2563EB"/><rect x="0" y="9" width="9" height="9" fill="#EAB308"/><rect x="9" y="9" width="9" height="9" fill="#16A34A"/></svg></div><div class="wild-oval-wrap"><svg viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg" style="width:58px;height:88px;display:block;"><defs><clipPath id="oval-clip-menu"><ellipse cx="30" cy="45" rx="26" ry="40"/></clipPath></defs><g transform="rotate(-25,30,45)"><rect x="4" y="5" width="26" height="40" fill="#EF4444" clip-path="url(#oval-clip-menu)"/><rect x="30" y="5" width="26" height="40" fill="#2563EB" clip-path="url(#oval-clip-menu)"/><rect x="4" y="45" width="26" height="40" fill="#EAB308" clip-path="url(#oval-clip-menu)"/><rect x="30" y="45" width="26" height="40" fill="#16A34A" clip-path="url(#oval-clip-menu)"/></g><ellipse cx="30" cy="45" rx="26" ry="40" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/></svg></div></div>
+  </div>
+</div>
+
+<!-- ===================== SETUP ===================== -->
+<div id="screen-setup" class="screen">
+  <div class="setup-box">
+    <div class="setup-title">⚙️ Siapkan Permainan</div>
+    <div style="width:100%">
+      <div class="input-group" style="max-width:100%;margin-bottom:6px"><label>Jumlah Pemain (2–7)</label></div>
+      <div class="player-count-row" id="count-buttons">
+        <button class="count-btn" onclick="setPlayerCount(2)">2</button>
+        <button class="count-btn" onclick="setPlayerCount(3)">3</button>
+        <button class="count-btn active" onclick="setPlayerCount(4)">4</button>
+        <button class="count-btn" onclick="setPlayerCount(5)">5</button>
+        <button class="count-btn" onclick="setPlayerCount(6)">6</button>
+        <button class="count-btn" onclick="setPlayerCount(7)">7</button>
+      </div>
+    </div>
+    <div class="players-grid" id="players-grid"></div>
+    <div class="input-group" style="max-width:100%">
+      <label>Jumlah Kartu per Pemain</label>
+      <input type="number" id="card-count-input" value="7" min="1" placeholder="Ketik jumlah kartu..." oninput="validateCardCount(this)">
+      <div id="card-count-hint" style="font-size:.75rem;color:#A5B4FC;margin-top:4px;font-weight:600;">✔ Standar UNO = 7 kartu</div>
+    </div>
+    <div class="input-group" style="max-width:100%">
+      <label>Kelas &amp; Topik Matematika</label>
+      <select id="level">
+        <optgroup label="📚 Kelas 10">
+          <option value="logaritma">1. Eksponen &amp; Logaritma</option>
+          <option value="vektor">2. Vektor &amp; Operasinya</option>
+          <option value="aritmatika">3. Barisan &amp; Deret Aritmatika</option>
+          <option value="trigonometri">4. Trigonometri</option>
+          <option value="spldv">5. Sistem Persamaan &amp; Pertidaksamaan Linear</option>
+          <option value="fungsi_kuadrat">6. Fungsi Kuadrat</option>
+        </optgroup>
+        <optgroup label="📚 Kelas 11">
+          <option value="komposisi_invers">1. Komposisi &amp; Fungsi Invers</option>
+          <option value="lingkaran">2. Lingkaran</option>
+          <option value="matriks">3. Matriks</option>
+          <option value="transformasi_geometri">4. Transformasi Geometri</option>
+          <option value="statistika_bivariat">5. Statistika</option>
+          <option value="bunga_anuitas">6. Bunga &amp; Anuitas</option>
+        </optgroup>
+        <optgroup label="📚 Kelas 12">
+          <option value="transformasi_fungsi">1. Transformasi Fungsi</option>
+          <option value="turunan_lanjut">2. Turunan Fungsi</option>
+          <option value="integral_tentu">3. Integral Tentu</option>
+          <option value="peluang">4. Peluang</option>
+          <option value="geometri_analitik">5. Geometri Analitik</option>
+        </optgroup>
+        <option value="campuran" selected>🎲 Campuran (Semua Topik)</option>
+      </select>
+    </div>
+    <!-- MODE PERMAINAN -->
+    <div style="width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;" id="mode-section">
+      <div class="mode-section-label">Mode Permainan</div>
+      <div style="display:flex;gap:10px;width:100%;">
+        <button id="mode-btn-kartu" onclick="setGameMode('kartu_habis')"
+          class="game-mode-btn mode-kartu-active"
+          title="Pemenang = yang kartunya habis duluan">
+          🃏 Kartu Habis<br><span class="mode-btn-sub mode-kartu-sub">Mode Klasik UNO</span>
+        </button>
+        <button id="mode-btn-soal" onclick="setGameMode('batas_soal')"
+          class="game-mode-btn"
+          title="Semua pemain menjawab jumlah soal yang sama, pemenang = poin tertinggi">
+          🎯 Batas Soal<br><span class="mode-btn-sub mode-soal-sub">Setara untuk Semua</span>
+        </button>
+      </div>
+      <!-- Input batas soal (muncul saat mode batas soal dipilih) -->
+      <div id="batas-soal-input-wrap" style="display:none;margin-top:12px;">
+        <div class="input-group" style="max-width:100%;">
+          <label>Jumlah Soal per Pemain</label>
+          <input type="number" id="batas-soal-input" value="8" min="1" max="50" placeholder="Contoh: 8, 12, 16...">
+          <div style="font-size:.72rem;color:#A5B4FC;margin-top:4px;font-weight:600;">💡 Setiap pemain akan menjawab tepat sejumlah ini, pemenang = poin tertinggi</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;width:100%;">
+      <button class="btn btn-secondary" style="flex:1" onclick="showScreen('screen-menu')">Kembali</button>
+      <button class="btn btn-primary" style="flex:2" onclick="startGame()">🚀 Mulai!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GAME ===================== -->
+<div id="screen-game" class="screen">
+  <div class="game-layout">
+    <div class="game-header">
+      <div class="game-logo">
+        <svg viewBox="0 0 210 46" xmlns="http://www.w3.org/2000/svg" style="height:38px;width:auto;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6));">
+          <defs>
+            <linearGradient id="hdrRed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF4500"/>
+              <stop offset="55%" stop-color="#CC1A00"/>
+              <stop offset="100%" stop-color="#8B0000"/>
+            </linearGradient>
+            <linearGradient id="hdrYellow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFE85A"/>
+              <stop offset="50%" stop-color="#FFD000"/>
+              <stop offset="100%" stop-color="#E07800"/>
+            </linearGradient>
+            <linearGradient id="hdrShine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="208" height="44" rx="10" ry="10" fill="#6B0000" opacity="0.5"/>
+          <rect x="0" y="0" width="208" height="44" rx="10" ry="10" fill="url(#hdrRed)"/>
+          <rect x="0" y="0" width="208" height="22" rx="10" ry="10" fill="url(#hdrShine)"/>
+          <rect x="0" y="0" width="208" height="44" rx="10" ry="10" fill="none" stroke="#FFD000" stroke-width="2.2"/>
+          <text x="104" y="34" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="34" font-weight="900" letter-spacing="1" fill="#1a0000" stroke="#1a0000" stroke-width="8" stroke-linejoin="round" paint-order="stroke">MATHUNO</text>
+          <text x="104" y="34" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="34" font-weight="900" letter-spacing="1" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round" paint-order="stroke">MATHUNO</text>
+          <text x="104" y="34" text-anchor="middle" font-family="'Fredoka One',Arial Black,sans-serif" font-size="34" font-weight="900" letter-spacing="1" fill="url(#hdrYellow)">MATHUNO</text>
+        </svg>
+      </div>
+      <div class="turn-indicator" id="turn-label">—</div>
+      <div class="game-header-btns">
+        <button class="hdr-btn" onclick="showRules()" title="Panduan">📖</button>
+        <button class="hdr-btn" onclick="confirmQuit()" title="Beranda">🏠</button>
+        <button class="hdr-btn" onclick="toggleBGM()" id="bgm-btn-game" title="Musik">🎵</button>
+        <button class="hdr-btn" onclick="toggleMode()" id="mode-btn-game" title="Tema">🌙</button>
+      </div>
+    </div>
+    <div class="info-box" id="info-box">Pilih kartu untuk memulai...</div>
+    <div class="opponents-grid" id="opponents-grid"></div>
+    <div class="table-area">
+      <!-- Dekorasi cincin felt meja -->
+      <div class="table-felt-ring"></div>
+
+      <div class="deck-area">
+        <div class="area-label">Deck</div>
+        <div class="deck-stack" onclick="drawCard()" title="Ambil kartu dari deck">
+          <!-- Layer 4 — paling bawah -->
+          <div class="deck-layer deck-layer-4"></div>
+          <!-- Layer 3 -->
+          <div class="deck-layer deck-layer-3"></div>
+          <!-- Layer 2 -->
+          <div class="deck-layer deck-layer-2"></div>
+          <!-- Layer 1 — paling atas (klik area) -->
+          <div class="deck-layer deck-layer-1">
+            <svg viewBox="0 0 90 136" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
+              <defs>
+                <linearGradient id="dk-oval-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+                  <stop offset="0%" stop-color="#FF2222"/>
+                  <stop offset="50%" stop-color="#CC0000"/>
+                  <stop offset="100%" stop-color="#880000"/>
+                </linearGradient>
+                <linearGradient id="dk-oval-shine" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.28)"/>
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                </linearGradient>
+                <linearGradient id="dk-yellow3d" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFE500"/>
+                  <stop offset="50%" stop-color="#FFB800"/>
+                  <stop offset="100%" stop-color="#CC7A00"/>
+                </linearGradient>
+                <filter id="dk-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#FFD700" flood-opacity="0.7"/>
+                </filter>
+              </defs>
+              <!-- Black background -->
+              <rect x="0" y="0" width="90" height="136" rx="11" fill="#111111"/>
+              <!-- Red oval rotated like real UNO back -->
+              <ellipse cx="45" cy="68" rx="30" ry="50" fill="url(#dk-oval-grad)" transform="rotate(-25,45,68)"/>
+              <ellipse cx="45" cy="68" rx="30" ry="50" fill="url(#dk-oval-shine)" transform="rotate(-25,45,68)"/>
+              <ellipse cx="45" cy="68" rx="30" ry="50" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" transform="rotate(-25,45,68)"/>
+              <!-- MathUNO text miring mengikuti diagonal oval (-25deg) -->
+              <!-- Shadow layer -->
+              <text x="47" y="73" text-anchor="middle"
+                    font-family="'Fredoka One',Arial Black,sans-serif"
+                    font-size="14" font-weight="900" letter-spacing="-0.2"
+                    fill="#AA6600" opacity="0.8"
+                    transform="rotate(-25,45,68)">MathUNO</text>
+              <!-- Black outer outline -->
+              <text x="45" y="71" text-anchor="middle"
+                    font-family="'Fredoka One',Arial Black,sans-serif"
+                    font-size="14" font-weight="900" letter-spacing="-0.2"
+                    fill="none" stroke="#000000" stroke-width="5"
+                    stroke-linejoin="round" paint-order="stroke"
+                    transform="rotate(-25,45,68)">MathUNO</text>
+              <!-- White inner outline -->
+              <text x="45" y="71" text-anchor="middle"
+                    font-family="'Fredoka One',Arial Black,sans-serif"
+                    font-size="14" font-weight="900" letter-spacing="-0.2"
+                    fill="none" stroke="#FFFFFF" stroke-width="2.5"
+                    stroke-linejoin="round" paint-order="stroke"
+                    transform="rotate(-25,45,68)">MathUNO</text>
+              <!-- Yellow fill with glow -->
+              <text x="45" y="71" text-anchor="middle"
+                    font-family="'Fredoka One',Arial Black,sans-serif"
+                    font-size="14" font-weight="900" letter-spacing="-0.2"
+                    fill="url(#dk-yellow3d)" filter="url(#dk-shadow)"
+                    transform="rotate(-25,45,68)">MathUNO</text>
+            </svg>
+          </div>
+        </div>
+        <div class="deck-count-badge" id="deck-count">— kartu</div>
+      </div>
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="direction-badge" id="direction-badge">▶ Searah</div>
+        <div class="active-color-badge" id="active-color-badge">🎨 Warna: <span id="active-color-name">—</span></div>
+      </div>
+      <div class="discard-area">
+        <div class="area-label">Tumpukan</div>
+        <div class="discard-slot" id="discard-slot">
+          <div id="top-card-display"></div>
+        </div>
+      </div>
+    </div>
+    <div class="special-btns">
+      <button class="mathuno-btn" id="mathuno-btn" onclick="teriakMathUno()">MathUno! 🃏</button>
+      <button class="unogame-btn" id="unogame-btn" onclick="teriakUnoGame()">UnoGame! 🎉</button>
+    </div>
+
+    <!-- ===== LIVE SCOREBOARD ===== -->
+    <div class="live-scoreboard" id="live-scoreboard">
+      <div class="live-score-header">
+        <span class="live-score-title" id="live-score-title">🏆 Papan Skor Live</span>
+        <button class="score-toggle-btn" onclick="toggleScoreboard()" id="score-toggle-btn" title="Sembunyikan/Tampilkan">▲</button>
+      </div>
+      <div class="live-score-body" id="live-score-body">
+        <!-- diisi JS -->
+      </div>
+    </div>
+
+    <div class="player-hand-area">
+      <div class="hand-label">
+        <span id="player-name-label">Kartu Kamu</span>
+      </div>
+      <div class="hand-cards" id="player-hand"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PASS DEVICE ===================== -->
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-emoji">📱</div>
+  <div class="pass-name" id="pass-name">Pemain 1</div>
+  <div class="pass-color-info" id="pass-color-info"></div>
+  <div class="pass-sub">Sekarang giliran kamu!<br>Tekan tombol di bawah untuk melihat kartumu.</div>
+  <button class="btn btn-primary" onclick="hidePasser()">👀 Lihat Kartu Saya</button>
+</div>
+
+<!-- ===================== WIN ===================== -->
+<div id="screen-win" class="screen">
+  <div class="confetti-wrap" id="confetti-wrap"></div>
+  <div style="position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;">
+    <div class="win-emoji">🏆</div>
+    <div class="win-title" id="win-title">Menang!</div>
+    <div class="win-sub" id="win-sub">Semua kartu habis!</div>
+    <div class="win-scorecard" id="win-scorecard"></div>
+    <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:280px;">
+      <button class="btn btn-primary" onclick="showScreen('screen-setup')">🎮 Main Lagi</button>
+      <button class="btn btn-secondary" onclick="showScreen('screen-menu')">🏠 Menu Utama</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RULES ===================== -->
+<div id="screen-rules" class="screen">
+  <div class="rules-box">
+    <h2>🎴 Cara Bermain MATHUNO</h2>
+
+    <div class="rule-item"><h3>1. Persiapan</h3><ul>
+      <li>Masukkan nama semua pemain (2 pemain atau lebih)</li>
+      <li>Pilih tingkat kesulitan soal: <strong>Mudah / Sedang / Sulit</strong></li>
+      <li>Pilih jumlah kartu awal per pemain (default <strong>7 kartu</strong>)</li>
+      <li>Pilih mode permainan:<br>
+        &nbsp;&nbsp;• <strong>Mode Kartu Habis</strong> → siapa yang kartunya habis duluan, menang<br>
+        &nbsp;&nbsp;• <strong>Mode Batas Soal</strong> → semua menjawab jumlah soal yang sama, poin tertinggi menang</li>
+      <li>Tekan <strong>Mulai</strong> → kartu dibagikan, satu kartu angka dibuka di meja sebagai kartu pertama</li>
+    </ul></div>
+
+    <div class="rule-item"><h3>2. Alur Giliran</h3><p>Setiap giliran, pemain yang sedang bermain harus:</p><ul>
+      <li>Pilih kartu dari tangan yang <strong>cocok warna ATAU angka</strong> dengan kartu teratas di meja</li>
+      <li>Soal matematika muncul → jawab sebelum waktu habis</li>
+      <li>✅ <strong>Jawaban benar</strong> → kartu berhasil dibuang ke meja, giliran berpindah</li>
+      <li>❌ <strong>Jawaban salah atau waktu habis</strong> → kartu kembali ke tangan + mendapat <strong>1 kartu penalti</strong>, giliran tetap berpindah</li>
+      <li>Tidak punya kartu yang cocok? Tekan tumpukan <strong>deck</strong> untuk ambil 1 kartu, giliran langsung berpindah tanpa perlu menjawab soal</li>
+    </ul><p style="margin-top:8px;">Setiap pergantian giliran, muncul layar <strong>Pass Device</strong> sebagai jeda — pastikan pemain berikutnya yang memegang layar sebelum melanjutkan.</p></div>
+
+
+    <div class="rule-item"><h3>3. Batas Waktu Soal</h3><ul>
+      <li>🟢 <strong>Mudah</strong> = 30 detik</li>
+      <li>🟡 <strong>Sedang</strong> = 60 detik</li>
+      <li>🔴 <strong>Sulit</strong> = 90 detik</li>
+    </ul><p style="margin-top:6px;">Kartu <strong>angka</strong> → soal dijawab dengan mengetik jawaban.<br>Kartu <strong>aksi &amp; Wild</strong> → soal berbentuk pilihan ganda.</p></div>
+
+    <div class="rule-item"><h3>4. Kartu Aksi</h3><p>Efek kartu aksi hanya berlaku jika jawaban <strong>benar</strong>. Jika salah → efek tidak terjadi + 1 kartu penalti.</p><ul>
+      <li><strong>Reverse ⟲</strong> → arah giliran dibalik</li>
+      <li><strong>Skip ⊘</strong> → pemain berikutnya dilewati</li>
+      <li><strong>Draw 2 ✚2</strong> → pemain berikutnya langsung ambil 2 kartu dan dilewati</li>
+      <li><strong>Wild ★</strong> → bisa dimainkan di atas kartu apapun. Pilih warna baru yang berlaku untuk giliran berikutnya</li>
+    </ul></div>
+
+    <div class="rule-item"><h3>5. Sistem Poin</h3><p>Poin dihitung setiap kali menjawab <strong>benar</strong>:</p><ul>
+      <li>Soal Mudah → <strong>+10</strong> poin dasar</li>
+      <li>Soal Sedang → <strong>+20</strong> poin dasar</li>
+      <li>Soal Sulit → <strong>+30</strong> poin dasar</li>
+      <li>Bonus kecepatan → hingga <strong>+30</strong> poin (makin cepat makin banyak)</li>
+      <li>Streak 2 jawaban benar berturut → <strong>+5</strong> poin</li>
+      <li>Streak 3+ jawaban benar berturut → <strong>+15</strong> poin</li>
+    </ul><p style="margin-top:6px;">Jawaban salah atau waktu habis → <strong>streak reset ke 0</strong>, tidak dapat poin.</p></div>
+
+    <div class="rule-item"><h3>6. MathUno! dan UnoGame!</h3><ul>
+      <li>Kartu di tangan tinggal <strong>1</strong> → segera tekan <strong>MathUno!</strong> sebelum giliran berpindah ke pemain lain. Lupa menekan → <strong>+2 kartu penalti!</strong></li>
+      <li>Kartu di tangan <strong>habis</strong> → segera tekan <strong>UnoGame!</strong> → kamu <strong>menang! 🎉</strong></li>
+    </ul></div>
+
+    <div class="rule-item"><h3>7. Layar Pass Device</h3><p>Setiap selesai giliran, muncul layar Pass Device sebelum pemain berikutnya melihat kartunya. Tujuannya agar kartu pemain lain tidak terlihat.</p><p style="margin-top:6px;">Jika kartu <strong>Wild</strong> baru saja dimainkan, <strong>warna aktif yang dipilih</strong> ditampilkan di layar ini agar pemain berikutnya tahu warna apa yang harus dimainkan.</p></div>
+
+    <div class="rule-item"><h3>8. Khusus Mode Batas Soal</h3><p>Mode ini dirancang untuk mengukur kemampuan akademik secara adil — semua pemain menjawab jumlah soal yang <strong>sama persis</strong>.</p><ul>
+      <li>Jawaban salah &amp; waktu habis <strong>tidak ada penalti kartu</strong> — hukumannya hanya kehilangan poin dan streak</li>
+      <li>Setiap soal yang muncul dihitung, baik benar maupun salah</li>
+      <li>Jika kartu di tangan habis tapi jumlah soal belum tercapai → <strong>otomatis dapat 3 kartu baru</strong> dari deck</li>
+      <li>Setelah semua pemain selesai → pemenang ditentukan dari <strong>poin tertinggi</strong></li>
+      <li>Kartu hanya berfungsi sebagai <strong>media memunculkan soal</strong>, bukan tujuan utama</li>
+    </ul></div>
+
+    <div class="rule-item"><h3>9. Kondisi Menang</h3><ul>
+      <li><strong>Mode Kartu Habis:</strong> Pemain yang kartunya habis duluan langsung menang. Peringkat pemain lain ditentukan dari <strong>sisa kartu paling sedikit</strong>.</li>
+      <li><strong>Mode Batas Soal:</strong> Setelah semua pemain selesai menjawab, pemenang adalah pemain dengan <strong>poin tertinggi</strong>. Mode ini lebih adil secara akademik karena tidak dipengaruhi keberuntungan kartu.</li>
+    </ul></div>
+
+    <div style="text-align:center;margin-top:24px;"><button class="btn btn-primary" onclick="hideRules()">Mengerti, Ayo Main! 🚀</button></div>
+  </div>
+</div>
+
+<!-- ===================== SOAL OVERLAY ===================== -->
+<div class="soal-overlay" id="soal-overlay">
+  <div class="soal-box">
+    <div class="soal-card-preview" id="soal-card-preview"></div>
+    <div class="soal-difficulty">
+      <div id="soal-difficulty"><span class="diff-badge diff-mudah">Mudah</span></div>
+      <div class="timer-label" style="margin-bottom:0;"><span id="timer-label-text">30</span> dtk</div>
+    </div>
+    <div class="soal-topic" id="soal-topic">Topik: —</div>
+    <div class="soal-text" id="soal-text">Soal akan muncul di sini...</div>
+    <div id="soal-gambar" style="display:none;margin:8px 0 12px;text-align:center;"></div>
+    <div class="timer-bar-wrap"><div class="timer-bar" id="timer-bar" style="width:100%"></div></div>
+    <div class="jawab-row" id="jawab-row-text">
+      <input type="text" id="jawab-input" placeholder="Ketik jawaban..." onkeydown="if(event.key==='Enter') cekJawaban()">
+      <button class="btn btn-primary btn-sm" onclick="cekJawaban()">✓ Jawab</button>
+    </div>
+    <div class="mc-options" id="mc-options" style="display:none;"></div>
+    <div id="mc-submit-row" style="display:none;text-align:center;margin-top:8px;">
+      <button class="btn btn-primary" onclick="cekJawaban()" style="min-width:180px;">✓ Konfirmasi Jawaban</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+
+<!-- ===================== COLOR PICKER ===================== -->
+<div class="color-picker-overlay" id="color-picker">
+  <div class="color-picker-box">
+    <h3>🎨 Pilih Warna untuk Giliran Berikutnya</h3>
+    <p style="font-size:.82rem;color:#A5B4FC;margin-bottom:20px;font-weight:600;">Kartu Wild cocok dengan kartu apapun!<br>Pilih warna yang berlaku setelah ini:</p>
+    <div class="color-choices">
+      <div class="color-choice" style="background:linear-gradient(145deg,#FF7B7B,#EF4444)" onclick="pilihWarna('red')" title="Merah"></div>
+      <div class="color-choice" style="background:linear-gradient(145deg,#67AEF8,#3B82F6)" onclick="pilihWarna('blue')" title="Biru"></div>
+      <div class="color-choice" style="background:linear-gradient(145deg,#52E88A,#22C55E)" onclick="pilihWarna('green')" title="Hijau"></div>
+      <div class="color-choice" style="background:linear-gradient(145deg,#FEE574,#EAB308)" onclick="pilihWarna('yellow')" title="Kuning"></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:14px;justify-content:center;font-size:.78rem;color:#A5B4FC;font-weight:700;">
+      <span>🔴 Merah</span><span>🔵 Biru</span><span>🟢 Hijau</span><span>🟡 Kuning</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+
+<!-- ===== QUIT MODAL ===== -->
+<div class="quit-modal-overlay" id="quit-modal">
+  <div class="quit-modal-box">
+    <h3>🏠 Keluar?</h3>
+    <p>Yakin mau keluar ke menu utama?<br>Progress game akan hilang.</p>
+    <div class="quit-modal-btns">
+      <button class="btn btn-secondary" onclick="closeQuitModal()">Lanjut Main</button>
+      <button class="btn btn-primary" onclick="doQuit()">Ya, Keluar</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
